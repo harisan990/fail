@@ -1420,7 +1420,7 @@ function vDaftar(){
       <small>Amalan standard pengurusan rekod pejabat kerajaan.</small></div></aside></div>`;
 }
 function afterDaftar(){
-  {const f0=$('#fSurat'),cb=f0&&f0.elements.minitAuto;if(cb){cb.addEventListener('change',()=>cb._touched=1);f0.addEventListener('segchange',e=>{if(e.target.dataset.name==='jenis'&&!cb._touched)cb.checked=e.detail!=='Keluar'})}}
+  {const f0=$('#fSurat'),cb=f0&&f0.elements.minitAuto;if(cb&&!editSurat){cb.addEventListener('change',()=>cb._touched=1);f0.addEventListener('segchange',e=>{if(e.target.dataset.name==='jenis'&&!cb._touched)cb.checked=e.detail!=='Keluar'})}}
   const fm=$('#fSurat'),inF=$('#inFail'),src=editSurat?S.data.surat.find(s=>s.id===editSurat):editDraf?S.data.draf.find(s=>s.id===editDraf):null;
   let aiAuto=!(src&&(src.failId||src.noFail)),aiT=0,lastKey='';lastSug=[];
   const box=$('#aiBox'),list=$('#aiList'),st=$('#aiStatus'),badge=$('#aiBadge');
@@ -1455,7 +1455,8 @@ function afterDaftar(){
 }
 async function saveSurat(fm){
   const v=readForm(fm);if(!need(fm,['tarikhDaftar','noFail','tajuk'])){toast('Lengkapkan maklumat wajib','Ruangan bertanda * perlu diisi','warn');return}
-  if(fm.elements.minitAuto?.checked&&v.pegawai.trim()&&v.catatan.trim()&&fm.elements.mjawatan&&!v.mjawatan.trim()){need(fm,['mjawatan']);toast('Isi singkatan jawatan anda','Diperlukan sebagai penulis minit dalam Kertas Minit','warn');return}
+  const adaMinit=editSurat&&(autoMinitOf(editSurat)||(()=>{const o=S.data.surat.find(x=>x.id===editSurat);return o&&minitSeLampiran(o).length})());
+  if(fm.elements.minitAuto?.checked&&v.pegawai.trim()&&v.catatan.trim()&&fm.elements.mjawatan&&!v.mjawatan.trim()&&!adaMinit){need(fm,['mjawatan']);toast('Isi singkatan jawatan anda','Diperlukan sebagai penulis minit dalam Kertas Minit','warn');return}
   let f=failByNo(v.noFail);
   if(!f){if(!await ask('Daftar no. fail baharu?',`No. fail “${esc(v.noFail)}” belum wujud dalam senarai.`,{ok:'Daftar fail'}))return;f=await failModal({no:v.noFail});if(!f)return}
   if(f.status==='Ditutup'&&!await ask('Fail telah ditutup',`${esc(failLabel(f))} ditutup pada ${fd(f.tarikhTutup)}. Daftar juga ke fail ini?`,{ok:'Daftar juga'}))return;
@@ -1668,7 +1669,7 @@ function palette(){if(palApi)return;const scr=document.createElement('div'),p=do
 let authTab='user';
 function setAuth(t){const tab=t;if(t==='admin'&&isSB()&&SB.status&&!SB.status.ada_pentadbir)t='pertama';const box=$('#aforms'),from=box.offsetHeight;authTab=t;$$('.af',box).forEach(f=>f.classList.toggle('on',f.dataset.t===t));$$('.af .ferr').forEach(e=>e.textContent='');const to=box.scrollHeight;if(!RM){box.style.height=from+'px';void box.offsetHeight;box.style.height=to+'px';setTimeout(()=>box.style.height='',520)}const tabs=$('#authTabs');tabs._set&&tabs._set(t==='reset'?'user':tab);setTimeout(()=>{const i=$(`.af[data-t="${t}"] input`);i&&i.focus({preventScroll:true})},60)}
 function showAuth(anim=true){const a=$('#auth');a.hidden=false;a.classList.remove('leave','ready');$('#demoHint').hidden=!S.data.demo||isSB();initSegs(a);$$('.af').forEach(f=>{f.reset();f.classList.toggle('on',f.dataset.t==='user')});$$('.af .ferr').forEach(e=>e.textContent='');authTab='user';$('#authTabs')._set&&$('#authTabs')._set('user');if(isSB())authSB();if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>a.classList.add('ready')))}
-function enterApp(){document.body.classList.add('in-app');const a=$('#auth');const go2=()=>{a.hidden=true;a.classList.remove('ready');$('#app').hidden=false;const u=me();$('#meName').textContent=u.nama;$('#meAv').textContent=initials(u.nama);$('#meAv').classList.toggle('av-adm',isAdmin());$('#meRole').textContent=isAdmin()?'Pentadbir':'Pengguna';$('#orgName').textContent=S.data.org;pilUser();savedPulse();lastView='';render()};if(!a.hidden&&!RM){a.classList.add('leave');setTimeout(go2,480)}else go2()}
+function enterApp(){document.body.classList.add('in-app');const a=$('#auth');const go2=()=>{a.hidden=true;a.classList.remove('ready');$('#app').hidden=false;const u=me();$('#meName').textContent=u.nama;$('#meAv').textContent=initials(u.nama);$('#meAv').classList.toggle('av-adm',isAdmin());$('#meRole').textContent=isAdmin()?'Pentadbir':'Pengguna';$('#orgName').textContent=S.data.org;pilUser();savedPulse();lastView='';render();setTimeout(baikiMinitBerganda,700)};if(!a.hidden&&!RM){a.classList.add('leave');setTimeout(go2,480)}else go2()}
 function ferr(fm,m){const e=fm.querySelector('.ferr');e.textContent=m;fm.querySelector('.btn.pri').animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:320})}
 function bindAuth(){
   $('#authTabs').addEventListener('segchange',e=>setAuth(e.detail));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>setAuth(b.dataset.go)));
@@ -1897,7 +1898,10 @@ const penerima=m=>String(m&&m.kepada||'').split(/\s*(?:,|;|&|\bdan\b)\s*/i).map(
 function recs(m){if(Array.isArray(m.penerimaan))return m.penerimaan;if(!m.diterima)return[];const who=nk(m.diterimaOleh),k=penerima(m).find(k=>who.includes(nk(k)))||(penerima(m).length===1?penerima(m)[0]:'');return[{k,nama:m.diterimaOleh||'',tarikh:m.diterima,at:m.at||0}]}
 const terimaOf=(m,k)=>recs(m).find(r=>nk(r.k)===nk(k));
 const autoMinitOf=sid=>(S.data.minit||[]).find(m=>m.suratId===sid);
-function autoMinit(s,on,mj){if(!s)return null;let m=autoMinitOf(s.id);const kp=String(s.pegawai||'').trim().replace(/\.+$/,''),ct=String(s.catatan||'').trim();
+const samaPenerima=(a,b)=>{const x=penerima(a).map(nk).sort().join('|'),y=penerima(b).map(nk).sort().join('|');return x===y};
+const minitSeLampiran=s=>(S.data.minit||[]).filter(m=>!m.suratId&&m.failId===s.failId&&+m.lampiran===+s.lampiran);
+function autoMinit(s,on,mj){if(!s)return null;let m=autoMinitOf(s.id);
+  if(!m&&on){const c=minitSeLampiran(s);m=c.find(x=>samaPenerima(x,{kepada:s.pegawai}))||c[0]||null;if(m)m.suratId=s.id}const kp=String(s.pegawai||'').trim().replace(/\.+$/,''),ct=String(s.catatan||'').trim();
   if(!on||!kp||!ct){if(m&&!recs(m).length)S.data.minit=S.data.minit.filter(x=>x!==m);return null}
   const teks=(/^perkara\s*\(\d+\)/i.test(ct)?ct:`Perkara (${s.lampiran}) dirujuk.${/\n/.test(ct)||NUMRX.test(ct)?'\n':' '}${ct}`).replace(/\s*T\.?\s*k\.?$/i,''),val={failId:s.failId,lampiran:+s.lampiran||'',kepada:kp,teks,tarikh:s.tarikhDaftar||today()};
   if(m){const keep=new Set(penerima(val).map(nk));m.penerimaan=recs(m).filter(r=>!r.k||keep.has(nk(r.k)));Object.assign(m,val);syncTerima(m)}
@@ -1999,8 +2003,10 @@ function minitModal(fid,editId=null){const f=failById(fid);if(!f)return;const ss
     <label class="f"><span class="lab">Minit <b>*</b></span><textarea class="inp hwi" name="teks" rows="4">${esc(v.teks)}</textarea></label>
     <div class="r2"><label class="f"><span class="lab">Singkatan jawatan penulis <b>*</b></span><input class="inp" name="jawatan" value="${esc(v.jawatan||myJawatan())}" placeholder="cth. KPP (KL)"></label><label class="f"><span class="lab">Tarikh minit</span><input class="inp" type="date" name="tarikh" value="${esc(v.tarikh||today())}"></label></div>
     ${edit?'':`<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)"><input type="checkbox" class="cb" name="gerak" ${mv?'':'checked'} ${mv?'disabled':''} style="margin-top:2px">Catat di kulit fail: “Dihantar kepada” penerima minit dan “Tarikh dihantar” (pergerakan fail)${activeMove(f.id)?' · fail sedang di luar registri':''}</label>`}</form>`,
-    foot:`<button class="btn ghost" data-x2>Batal</button><button class="btn pri" data-ok>${edit?'Simpan kemaskini':'Simpan minit'}</button>`,
-    onOpen:(m,api)=>{const fm=m.querySelector('#fmM');m.querySelector('[data-x2]').onclick=()=>api.close();const sel=fm.elements.lampiran,tx=fm.elements.teks,kpI=fm.elements.kepada;let kpT=!!edit;kpI.addEventListener('input',()=>kpT=true);
+    foot:`${edit?`<button class="btn ghost dz" data-del style="margin-right:auto">${ic('trash',16)}Padam minit</button>`:''}<button class="btn ghost" data-x2>Batal</button><button class="btn pri" data-ok>${edit?'Simpan kemaskini':'Simpan minit'}</button>`,
+    onOpen:(m,api)=>{const fm=m.querySelector('#fmM');m.querySelector('[data-x2]').onclick=()=>api.close();
+      m.querySelector('[data-del]')?.addEventListener('click',async()=>{const n=recs(edit).length;if(!await ask('Padam minit ini?',`Minit kepada ${esc(edit.kepada)}${n?` beserta ${n} tandatangan penerimaan`:''} akan dibuang daripada Kertas Minit. Surat dan lampirannya tidak terjejas.`,{ok:'Padam minit',danger:true}))return;
+        S.data.minit=S.data.minit.filter(x=>x!==edit);logAct(`Memadam minit kepada ${edit.kepada} di fail ${f.no}`);api.close();commit();bkRefresh();toast('Minit dipadam',failLabel(f))});const sel=fm.elements.lampiran,tx=fm.elements.teks,kpI=fm.elements.kepada;let kpT=!!edit;kpI.addEventListener('input',()=>kpT=true);
       sel.addEventListener('change',()=>{tx.value=tx.value.replace(/^Perkara \(\d+\) dirujuk\.\s*/,`Perkara (${sel.value}) dirujuk. `);const so=sOf(sel.value);if(!kpT&&so&&so.pegawai)kpI.value=so.pegawai});
       m.querySelector('[data-ok]').onclick=async()=>{const val=readForm(fm);if(!need(fm,['kepada','teks','jawatan']))return;const kp=val.kepada.trim().replace(/\.+$/,''),teks=val.teks.replace(/\s*T\.?\s*k\.?\s*$/i,'');
         if(edit){const keep=new Set(penerima({kepada:kp}).map(nk));edit.penerimaan=recs(edit).filter(r=>!r.k||keep.has(nk(r.k)));Object.assign(edit,{lampiran:+val.lampiran||'',kepada:kp,teks,jawatan:val.jawatan,tarikh:val.tarikh||today()});syncTerima(edit);
@@ -2032,6 +2038,9 @@ function ubahTerima(id,r0){const m=(S.data.minit||[]).find(x=>x.id===id);if(!m)r
       el.querySelector('[data-ok]').onclick=()=>{const v=readForm(fm);if(!need(fm,['nama','tarikh']))return;if(v.tarikh>today()){toast('Tarikh tidak sah','Tarikh diterima tidak boleh selepas hari ini','warn');return}
         const lama=r.tarikh;m.penerimaan=recs(m).map(x=>x===r?{...x,nama:v.nama.trim(),tarikh:v.tarikh,diubah:Date.now(),diubahOleh:me().nama}:x);syncTerima(m);
         logAct(`Mengubah penerimaan minit ${r.k||''}: ${dmy(lama)} → ${dmy(v.tarikh)}${f?` (${f.no})`:''}`);api.close();commit();bkRefresh();toast('Rekod penerimaan dikemas kini',`${r.k||''} · ${v.nama.trim()} · ${dmy(v.tarikh)}`)}}})}
+function baikiMinitBerganda(){const M=S.data.minit||[],buang=new Set();const sama=t=>String(t||'').replace(/\s*T\.?\s*k\.?\s*$/i,'').replace(/\s+/g,' ').trim().toLowerCase();
+  M.filter(a=>a.suratId&&!recs(a).length).forEach(a=>{const b=M.find(x=>x!==a&&!x.suratId&&!buang.has(x.id)&&x.failId===a.failId&&+x.lampiran===+a.lampiran&&samaPenerima(x,a)&&sama(x.teks)===sama(a.teks));if(b){buang.add(a.id);b.suratId=a.suratId}});
+  if(!buang.size)return;S.data.minit=M.filter(x=>!buang.has(x.id));logAct(`Membaiki ${buang.size} minit berganda`);commit();toast('Minit berganda dibaiki',`${buang.size} salinan minit yang sama dibuang; tandatangan penerimaan dikekalkan`)}
 function syncTerima(m){const R=recs(m).slice().sort((a,b)=>(a.tarikh||'').localeCompare(b.tarikh||'')),all=penerima(m).every(k=>terimaOf(m,k));const L=R[R.length-1];m.diterima=all&&L?L.tarikh:'';m.diterimaOleh=R.map(r=>`${r.k}: ${r.nama}`).join('; ')}
 
 /* ================= jam & kesan latar ================= */
