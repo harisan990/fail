@@ -88,7 +88,6 @@ body.in-app .aura{opacity:.42}
 .f{display:grid;gap:8px;align-content:start}
 .inp{width:100%;height:50px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:400 16px var(--fb);outline:none;transition:border-color .25s,box-shadow .35s,background .25s}
 textarea.inp{height:auto;min-height:84px;padding:13px 16px;line-height:1.5;resize:vertical}
-.catatan-long{min-height:112px;white-space:pre-wrap}
 .inp::placeholder{color:rgba(246,241,236,.3)}
 .inp:hover{border-color:rgba(255,255,255,.16)}
 .inp:focus{border-color:rgba(255,122,61,.75);box-shadow:0 0 0 4px rgba(255,122,61,.16);background:rgba(255,255,255,.06)}
@@ -380,7 +379,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-radius:20px;overflow:hidden;background:var(--line)}
 .kv div{padding:12px 14px;background:#121212}
 .kv dt{font-size:12px;color:var(--ink3)}
-.kv dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere;white-space:pre-wrap}
+.kv dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
 .kv .full{grid-column:1/-1}
 .minit{display:grid;gap:8px}
 .mi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border-left:3px solid var(--inkc);cursor:pointer;transition:background .25s;border-top:0;border-right:0;border-bottom:0;text-align:left;width:100%;font:inherit;color:inherit}
@@ -721,9 +720,6 @@ body.in-app .spot{opacity:.6}
 .dt{font-size:calc(var(--fs)*.82)}
 .mm-terima{border:1px dashed rgba(30,63,184,.5);background:rgba(30,63,184,.06);color:#1E3FB8;border-radius:99px;padding:0 10px;height:calc(var(--lh)*.8);font:600 calc(var(--fs)*.58) var(--fb);cursor:pointer}
 .mm-terima:hover{background:rgba(30,63,184,.14)}
-.mm-edit{margin-left:auto;border:1px solid rgba(30,63,184,.28);background:rgba(30,63,184,.05);color:#1E3FB8;border-radius:99px;padding:0 8px;height:calc(var(--lh)*.72);font:600 calc(var(--fs)*.52) var(--fb);cursor:pointer;white-space:nowrap}
-.mm-edit:hover{background:rgba(30,63,184,.13)}
-.mm-to .mm-person{font:600 calc(var(--fs)*.48) var(--fb);color:#2a2a2a}
 .km-f{position:relative;display:flex;justify-content:space-between;gap:10px;padding:0 5%;font:500 calc(var(--fs)*.4) var(--fb);color:rgba(30,50,120,.55)}
 
 /* senarai lampiran */
@@ -947,6 +943,43 @@ button.up-av.big{font-size:16px}
 .avx-zoom input:disabled{opacity:.35}
 .avx-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .umenu{background:#121010;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ===== minit: catatan panjang, penerimaan setiap pegawai, tandatangan ===== */
+.catatan-long{min-height:96px;white-space:pre-wrap}
+.kv dd{white-space:pre-wrap}
+.labn{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-left:6px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.06)}
+.mauto{display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:end;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(255,140,80,.07),rgba(255,255,255,.02))}
+.mauto .mj{min-width:200px;margin:0}
+.mchk{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.mchk .cb{margin-top:3px;flex:none}
+.mchk b{display:block;font-weight:600;font-size:14.5px}
+.mchk small{display:block;margin-top:3px;color:var(--ink3);font-size:12.5px;line-height:1.45}
+@media (max-width:700px){.mauto{grid-template-columns:1fr}}
+.dtag{margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(30,63,184,.18);color:#9db1ff;font-size:11px;font-weight:600;white-space:nowrap}
+.mm-to{flex-wrap:wrap}
+.mm-edit{margin-left:auto;border:1px solid rgba(30,63,184,.28);background:rgba(30,63,184,.05);color:#1E3FB8;border-radius:99px;padding:0 8px;height:calc(var(--lh)*.72);font:600 calc(var(--fs)*.52) var(--fb);cursor:pointer;white-space:nowrap}
+.mm-edit:hover{background:rgba(30,63,184,.13)}
+.mm-rc{display:flex;flex-wrap:wrap;align-items:center;column-gap:2%;line-height:var(--lh)}
+.rc-h{flex-basis:100%;height:0;overflow:hidden}
+.rc{display:inline-flex;align-items:center;gap:4px;width:49%;height:var(--lh);min-width:0;font:600 calc(var(--fs)*.78) "Caveat",cursive;color:#2a2a2a;white-space:nowrap}
+.rc em{font-style:normal;font:700 calc(var(--fs)*.5) var(--fb);letter-spacing:.02em;color:#1d2440;padding:0 5px;border-radius:4px;background:rgba(29,36,64,.07);flex:none}
+.rc .sig.s2{width:calc(var(--fs)*2.3);height:calc(var(--fs)*.95);flex:none}
+.rc i{font-style:normal;flex:none}
+.rc u{text-decoration:none;font:500 calc(var(--fs)*.44) var(--fb);color:#555;overflow:hidden;text-overflow:ellipsis;min-width:0}
+button.rc.pend{border:1px dashed rgba(30,63,184,.45);background:rgba(30,63,184,.05);border-radius:99px;height:calc(var(--lh)*.78);width:auto;max-width:49%;margin-right:2%;padding:0 10px 0 4px;cursor:pointer;color:#1E3FB8;font:600 calc(var(--fs)*.52) var(--fb);transition:background .2s}
+button.rc.pend:hover{background:rgba(30,63,184,.14)}
+button.rc.pend em{background:rgba(30,63,184,.12);color:#1E3FB8}
+.sig text{font-family:"Caveat",cursive}
+.sigprev{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;background:#FBF6EE;color:#555;font-size:12px}
+.sigprev .sig{width:150px;height:50px;color:#1d2440}
+.rclist{display:grid;gap:6px}
+.rcrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:6px 6px 6px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13.5px}
+.rcrow b{font-weight:700}
+.rcrow i{font-style:normal;color:var(--ink3)}
+.mm-tx .ml{min-height:var(--lh)}
+.mm-tx .ml.n{display:flex;gap:.35em}
+.mm-tx .ml.n b{flex:none;min-width:1.1em;font-weight:inherit}
+.mm-tx .ml.n span{min-width:0}
 
 </style>
 </head>
@@ -1370,8 +1403,9 @@ function vDaftar(){
     <div class="r2"><label class="f"><span class="lab" id="lbPihak">${v.jenis==='Keluar'?'Kepada':'Daripada'} (agensi / jabatan)</span><input class="inp" name="pihak" value="${esc(v.pihak||'')}" list="dlPihak"></label>
       <label class="f"><span class="lab">No. rujukan surat</span><input class="inp" name="rujukan" value="${esc(v.rujukan||'')}" placeholder="cth. JPA.100-4/2 Jld.3 (12)"></label></div>
     <datalist id="dlPihak">${pihakList.map(p=>`<option value="${esc(p)}">`).join('')}</datalist>
-    <div class="r2"><label class="f"><span class="lab">Pegawai tindakan</span><input class="inp" name="pegawai" value="${esc(v.pegawai||'')}" placeholder="Nama / singkatan jawatan"></label>
-      <label class="f"><span class="lab">Catatan</span><textarea class="inp catatan-long" name="catatan" rows="4" placeholder="Masukkan catatan. Tekan Enter atau Shift+Enter untuk baris baharu.">${esc(v.catatan||'')}</textarea></label></div>
+    <div class="r2"><label class="f"><span class="lab">Pegawai tindakan <i class="labn">kepada</i></span><input class="inp" name="pegawai" value="${esc(v.pegawai||'')}" placeholder="cth. TPRN, PPT, KPT"></label>
+      <label class="f"><span class="lab">Minit / catatan</span><textarea class="inp catatan-long" name="catatan" rows="3" placeholder="cth. Untuk makluman dan tindakan.">${esc(v.catatan||'')}</textarea></label></div>
+    ${(()=>{const on=editSurat?!!autoMinitOf(editSurat):(v.jenis||'Masuk')!=='Keluar';return`<div class="mauto"><label class="mchk"><input type="checkbox" class="cb" name="minitAuto" ${on?'checked':''}><span><b>Catat terus dalam Kertas Minit</b><small>Ditulis sebagai minit tindakan kepada Pegawai tindakan, merujuk lampiran surat ini. Tak perlu tulis minit sekali lagi; setiap pegawai tandatangan terima sendiri.</small></span></label>${myJawatan()?'':`<label class="f mj"><span class="lab">Singkatan jawatan anda (penulis minit)</span><input class="inp" name="mjawatan" placeholder="cth. PRN"></label>`}</div>`})()}
     <div class="fbar"><button type="button" class="btn ghost" data-act="clearForm">Kosongkan</button>${editSurat?'<button type="button" class="btn" data-act="cancelEdit">Batal sunting</button>':`<button type="button" class="btn" data-act="saveDraf">${ic('draft',18)}Simpan draf</button>`}<button class="btn pri" type="submit">${ic('check',18)}${editSurat?'Simpan perubahan':'Daftar & simpan'}</button></div>
   </form>
   <aside class="aside rv"><div class="card"><div class="card-h" style="margin-bottom:14px"><h2>Pratonton Buku Daftar</h2><span class="sub" style="margin:0">Am 10</span></div><div id="prev"></div></div>
@@ -1383,6 +1417,7 @@ function vDaftar(){
       <small>Amalan standard pengurusan rekod pejabat kerajaan.</small></div></aside></div>`;
 }
 function afterDaftar(){
+  {const f0=$('#fSurat'),cb=f0&&f0.elements.minitAuto;if(cb){cb.addEventListener('change',()=>cb._touched=1);f0.addEventListener('segchange',e=>{if(e.target.dataset.name==='jenis'&&!cb._touched)cb.checked=e.detail!=='Keluar'})}}
   const fm=$('#fSurat'),inF=$('#inFail'),src=editSurat?S.data.surat.find(s=>s.id===editSurat):editDraf?S.data.draf.find(s=>s.id===editDraf):null;
   let aiAuto=!(src&&(src.failId||src.noFail)),aiT=0,lastKey='';lastSug=[];
   const box=$('#aiBox'),list=$('#aiList'),st=$('#aiStatus'),badge=$('#aiBadge');
@@ -1417,17 +1452,20 @@ function afterDaftar(){
 }
 async function saveSurat(fm){
   const v=readForm(fm);if(!need(fm,['tarikhDaftar','noFail','tajuk'])){toast('Lengkapkan maklumat wajib','Ruangan bertanda * perlu diisi','warn');return}
+  if(fm.elements.minitAuto?.checked&&v.pegawai.trim()&&v.catatan.trim()&&fm.elements.mjawatan&&!v.mjawatan.trim()){need(fm,['mjawatan']);toast('Isi singkatan jawatan anda','Diperlukan sebagai penulis minit dalam Kertas Minit','warn');return}
   let f=failByNo(v.noFail);
   if(!f){if(!await ask('Daftar no. fail baharu?',`No. fail “${esc(v.noFail)}” belum wujud dalam senarai.`,{ok:'Daftar fail'}))return;f=await failModal({no:v.noFail});if(!f)return}
   if(f.status==='Ditutup'&&!await ask('Fail telah ditutup',`${esc(failLabel(f))} ditutup pada ${fd(f.tarikhTutup)}. Daftar juga ke fail ini?`,{ok:'Daftar juga'}))return;
   const ex=editSurat?S.data.surat.find(s=>s.id===editSurat):null;
   const lamp=+v.lampiran||(ex&&ex.failId===f.id?ex.lampiran:nextLamp(f));
   const rec={jenis:v.jenis,dok:v.dok||'Surat',taraf:v.taraf,tindakan:v.tindakan,tarikhDaftar:v.tarikhDaftar,tarikhSurat:v.tarikhSurat,failId:f.id,lampiran:lamp,rujukan:v.rujukan,tajuk:v.tajuk,pihak:v.pihak,pegawai:v.pegawai,catatan:v.catatan};
+  let sObj=ex;
   if(ex){Object.assign(ex,rec,{updatedAt:Date.now()});if(rec.tindakan==='Biasa')ex.selesai=false;logAct(`Menyunting surat: ${v.tajuk}`)}
-  else{S.data.surat.push({id:uid(),...rec,selesai:false,createdAt:Date.now(),by:me().nama});if(editDraf)S.data.draf=S.data.draf.filter(x=>x.id!==editDraf);logAct(`Mendaftar surat ${v.jenis.toLowerCase()}: ${v.tajuk}`,v.jenis==='Masuk'?'in':'out')}
+  else{sObj={id:uid(),...rec,selesai:false,createdAt:Date.now(),by:me().nama};S.data.surat.push(sObj);if(editDraf)S.data.draf=S.data.draf.filter(x=>x.id!==editDraf);logAct(`Mendaftar surat ${v.jenis.toLowerCase()}: ${v.tajuk}`,v.jenis==='Masuk'?'in':'out')}
   AI.learn(v.tajuk,v.pihak,f.no,lastSug[0]&&lastSug[0].no!==f.no?2:1);
+  const mAuto=autoMinit(sObj,fm.elements.minitAuto?.checked,v.mjawatan);if(v.mjawatan)setJawatan(v.mjawatan);
   const wasEdit=!!ex;editSurat=null;editDraf=null;S.save();
-  toast(wasEdit?'Perubahan disimpan':'Surat didaftarkan',`${failLabel(f)} · Lampiran ${lamp}`);
+  toast(wasEdit?'Perubahan disimpan':'Surat didaftarkan',`${failLabel(f)} · Lampiran ${lamp}${mAuto?` · minit kepada ${mAuto.kepada}`:''}`);
   if(lampCount(f)>=100&&f.status!=='Ditutup')setTimeout(()=>toast('Fail mencapai 100 lampiran',`Pertimbangkan penutupan ${failLabel(f)} dan buka jilid baharu`,'warn'),500);
   if(wasEdit){go('surat');return}
   render(false);const nf=$('#fSurat');$('.seg[data-name=jenis]',nf)._set(v.jenis,true);nf.elements.tarikhDaftar.value=v.tarikhDaftar;nf.classList.add('ok');nf.elements.tajuk.focus({preventScroll:true});
@@ -1506,7 +1544,7 @@ function openFail(id){const f=failById(id);if(!f)return;drawerCtx={t:'fail',id};
 function openSurat(id){const s=S.data.surat.find(x=>x.id===id);if(!s)return;drawerCtx={t:'surat',id};const f=failById(s.failId),k=kodInfo(f?.no);
   drawer(`<div class="dh" style="--k:${s.jenis==='Masuk'?'#FF5A3C':'#5B7CFF'}"><div class="band"></div><button class="btn icon ghost x" data-x aria-label="Tutup">${ic('x',20)}</button><small>Surat ${s.jenis.toLowerCase()} · didaftarkan ${fd(s.tarikhDaftar)}</small><h2 style="font-size:24px">${esc(s.tajuk)}</h2><div class="tchips">${chipJenis(s.jenis)}${chipTaraf(s.taraf)}${chipTind(s.tindakan,s.selesai)}</div></div>
   <div class="db"><div class="kmline ${inkMerah(s)?'red':'blue'}" style="margin:0"><small>Catatan di Kertas Minit (Am 6)</small><span><i>${esc(s.lampiran)}</i>${esc(minitText(s))}</span></div><div class="dacts">${s.tindakan!=='Biasa'?`<button class="btn sm ${s.selesai?'':'pri'}" data-act="toggleDone" data-id="${s.id}">${ic(s.selesai?'back':'check',16)}${s.selesai?'Tandakan belum selesai':'Tandakan selesai'}</button>`:''}<button class="btn sm" data-act="editSurat" data-id="${s.id}">${ic('edit',16)}Sunting</button>${f?`<button class="btn sm" data-act="openFail" data-id="${f.id}">${ic('folder',16)}Buka fail</button>`:''}<button class="btn sm icon ghost" data-act="delSurat" data-id="${s.id}" aria-label="Padam">${ic('trash',16)}</button></div>
-  <dl class="kv"><div><dt>No. fail</dt><dd style="display:flex;gap:8px;align-items:center"><i style="width:6px;height:18px;border-radius:9px;background:${k.c}"></i>${esc(failLabel(f))}</dd></div><div><dt>Bil. lampiran</dt><dd>${esc(s.lampiran)}</dd></div><div><dt>${s.jenis==='Masuk'?'Daripada':'Kepada'}</dt><dd>${esc(s.pihak||'—')}</dd></div><div><dt>No. rujukan surat</dt><dd>${esc(s.rujukan||'—')}</dd></div><div><dt>Tarikh surat</dt><dd>${fd(s.tarikhSurat)}</dd></div><div><dt>Tarikh daftar</dt><dd>${fd(s.tarikhDaftar)}</dd></div><div><dt>Pegawai tindakan</dt><dd>${esc(s.pegawai||'—')}</dd></div><div><dt>Didaftar oleh</dt><dd>${esc(s.by||'—')}</dd></div><div class="full"><dt>Catatan</dt><dd>${esc(s.catatan||'—')}</dd></div></dl>
+  <dl class="kv"><div><dt>No. fail</dt><dd style="display:flex;gap:8px;align-items:center"><i style="width:6px;height:18px;border-radius:9px;background:${k.c}"></i>${esc(failLabel(f))}</dd></div><div><dt>Bil. lampiran</dt><dd>${esc(s.lampiran)}</dd></div><div><dt>${s.jenis==='Masuk'?'Daripada':'Kepada'}</dt><dd>${esc(s.pihak||'—')}</dd></div><div><dt>No. rujukan surat</dt><dd>${esc(s.rujukan||'—')}</dd></div><div><dt>Tarikh surat</dt><dd>${fd(s.tarikhSurat)}</dd></div><div><dt>Tarikh daftar</dt><dd>${fd(s.tarikhDaftar)}</dd></div><div><dt>Pegawai tindakan</dt><dd>${esc(s.pegawai||'—')}</dd></div><div><dt>Didaftar oleh</dt><dd>${esc(s.by||'—')}</dd></div><div class="full"><dt>Minit / catatan${(()=>{const am=autoMinitOf(s.id);if(!am)return'';const r=penerima(am),d=r.filter(k=>terimaOf(am,k)).length;return` <span class="dtag">dalam Kertas Minit · diterima ${d}/${r.length}</span>`})()}</dt><dd>${esc(s.catatan||'—')}</dd></div></dl>
   ${s.tindakan!=='Biasa'&&!s.selesai?`<div class="warnb">${ic('clock',17)}<span>${s.tindakan==='Segera'?'Tindakan SEGERA: perlu diambil dalam tempoh kurang 24 jam.':'Tindakan SERTA MERTA: perlu diambil sebaik arahan diterima.'} Didaftarkan ${ago(s.createdAt)}.</span></div>`:''}</div>`)}
 
 /* ================= pergerakan fail ================= */
@@ -1566,7 +1604,7 @@ const ACT={
   pg:b=>{const sc=b.dataset.sc,p=+b.dataset.p;if(sc==='s'){UI.sPage=p;drawSurat();$('#sList').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}else{UI.fPage=p;drawFail();$('#fList').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}},
   openSurat:b=>openSurat(b.dataset.id),openFail:b=>openFail(b.dataset.id),
   editSurat:b=>{editSurat=b.dataset.id;editDraf=null;if(drawerApi)drawerApi.close(true);go('daftar')},
-  delSurat:async b=>{const s=S.data.surat.find(x=>x.id===b.dataset.id);if(!s||!await ask('Padam surat ini?',esc(s.tajuk),{ok:'Padam',danger:true}))return;S.data.surat=S.data.surat.filter(x=>x!==s);logAct(`Memadam surat: ${s.tajuk}`);if(drawerApi)drawerApi.close(true);commit();toast('Surat dipadam','','info')},
+  delSurat:async b=>{const s=S.data.surat.find(x=>x.id===b.dataset.id);if(!s||!await ask('Padam surat ini?',esc(s.tajuk),{ok:'Padam',danger:true}))return;S.data.surat=S.data.surat.filter(x=>x!==s);S.data.minit=(S.data.minit||[]).filter(m=>m.suratId!==s.id);logAct(`Memadam surat: ${s.tajuk}`);if(drawerApi)drawerApi.close(true);commit();toast('Surat dipadam','','info')},
   toggleDone:b=>{const s=S.data.surat.find(x=>x.id===b.dataset.id);s.selesai=!s.selesai;logAct(`${s.selesai?'Menandakan selesai':'Membuka semula tindakan'}: ${s.tajuk}`);commit();openSurat(s.id);toast(s.selesai?'Tindakan ditandakan selesai':'Tindakan dibuka semula')},
   expSurat:()=>{const L=suratFiltered();exportSheet(`buku_daftar_surat_${today()}`,['Bil.','Tarikh Daftar','Jenis','Taraf','Tindakan','No. Fail','Lampiran','No. Rujukan Surat','Tarikh Surat','Perkara','Daripada / Kepada','Pegawai Tindakan','Catatan'],L.map((s,i)=>[i+1,s.tarikhDaftar,s.jenis,s.taraf,s.tindakan+(s.tindakan!=='Biasa'&&s.selesai?' (selesai)':''),failLabel(failById(s.failId)),s.lampiran,s.rujukan,s.tarikhSurat,s.tajuk,s.pihak,s.pegawai,s.catatan]))},
   printSurat:()=>{const L=suratFiltered();printDoc('Buku Daftar Surat Menyurat','Format Am 10',['Bil.','Tarikh Daftar','Jenis','Daripada / Kepada','No. Rujukan','Tarikh Surat','Perkara','No. Fail','Lamp.','Catatan'],L.map((s,i)=>[i+1,fd(s.tarikhDaftar),s.jenis,s.pihak,s.rujukan,fd(s.tarikhSurat),s.tajuk,failLabel(failById(s.failId)),s.lampiran,s.catatan]))},
@@ -1742,9 +1780,9 @@ const COLS={
   surat:{id:'id',jenis:'jenis',dok:'dok',taraf:'taraf',tindakan:'tindakan',tarikhDaftar:'tarikh_daftar:d',tarikhSurat:'tarikh_surat:d',failId:'fail_id',lampiran:'lampiran:i',rujukan:'rujukan',tajuk:'tajuk',pihak:'pihak',pegawai:'pegawai',catatan:'catatan',selesai:'selesai:b',by:'oleh',createdAt:'dicipta:t'},
   draf:{id:'id',jenis:'jenis',dok:'dok',taraf:'taraf',tindakan:'tindakan',tarikhDaftar:'tarikh_daftar:d',tarikhSurat:'tarikh_surat:d',noFail:'no_fail',lampiran:'lampiran:i',rujukan:'rujukan',tajuk:'tajuk',pihak:'pihak',pegawai:'pegawai',catatan:'catatan',by:'oleh',at:'dicipta:t'},
   gerak:{id:'id',failId:'fail_id',jenis:'jenis',kepada:'kepada',serah:'serah:d',jangka:'jangka:d',pulang:'pulang:d',sdp:'sdp:d',lanjut:'lanjut:i',catatan:'catatan'},
-  minit:{id:'id',failId:'fail_id',lampiran:'lampiran:i',kepada:'kepada',teks:'teks',jawatan:'jawatan',by:'oleh',tarikh:'tarikh:d',diterima:'diterima:d',diterimaOleh:'diterima_oleh',at:'dicipta:t'},
+  minit:{id:'id',failId:'fail_id',lampiran:'lampiran:i',kepada:'kepada',teks:'teks',jawatan:'jawatan',by:'oleh',tarikh:'tarikh:d',diterima:'diterima:d',diterimaOleh:'diterima_oleh',suratId:'surat_id',penerimaan:'penerimaan:j',at:'dicipta:t'},
   log:{id:'id',at:'at:t',who:'who',msg:'msg',kind:'kind'}};
-function toDb(map,o){const r={};for(const k in map){const[c,t]=map[k].split(':');let v=o[k];if(v===undefined||v==='')v=null;if(v!==null){if(t==='i'){v=Number(v);if(!isFinite(v))v=null;else v=Math.round(v)}else if(t==='b')v=!!v;else if(t==='t')v=new Date(+v||Date.parse(v)).toISOString();else if(t==='d')v=String(v).slice(0,10);else v=String(v)}r[c]=v}return r}
+function toDb(map,o){const r={};for(const k in map){const[c,t]=map[k].split(':');let v=o[k];if(v===undefined||v==='')v=null;if(v!==null){if(t==='i'){v=Number(v);if(!isFinite(v))v=null;else v=Math.round(v)}else if(t==='b')v=!!v;else if(t==='t')v=new Date(+v||Date.parse(v)).toISOString();else if(t==='d')v=String(v).slice(0,10);else if(t!=='j')v=String(v)}r[c]=v}return r}
 function fromDb(map,r){const o={};for(const k in map){const[c,t]=map[k].split(':');let v=r[c];if(v===null||v===undefined)continue;if(t==='t')v=Date.parse(v);else if(t==='d')v=String(v).slice(0,10);o[k]=v}return o}
 const arrUnit=(name,table,arr,o={})=>Object.assign({name,table,key:'id',
   rows:()=>S.data[arr].map(x=>toDb(COLS[name],x)),apply:rs=>{S.data[arr]=rs.map(r=>fromDb(COLS[name],r))},
@@ -1833,7 +1871,35 @@ const singkat=s=>SINGKAT.reduce((t,[re,r])=>t.replace(re,r),String(s||'').trim()
 const inkMerah=s=>s.jenis==='Masuk'&&s.dok!=='Minit Bebas';
 function minitText(s){const dok=s.dok||'Surat',arah=dok==='Minit Bebas'||s.jenis==='Masuk'?'drp.':'kpd.';return`${dok} ${arah} ${singkat(s.pihak)||'…'}${s.tarikhSurat?` bth. ${dmy(s.tarikhSurat)}`:''} dmp ${dmy(s.tarikhDaftar)}`}
 const minitOf=fid=>(S.data.minit||[]).filter(m=>m.failId===fid).sort((a,b)=>(+a.lampiran||0)-(+b.lampiran||0)||(a.tarikh||'').localeCompare(b.tarikh||'')||(a.at||0)-(b.at||0));
-function sig(name,cls=''){let h=2166136261;for(const c of String(name||'x'))h=Math.imul(h^c.charCodeAt(0),16777619);const R=()=>((h=Math.imul(h^(h>>>13),1597334677))>>>0)/4294967296;let d='M2 16';for(let i=0;i<4;i++){const x=8+i*13;d+=` C${x-4} ${2+R()*6} ${x+2} ${24-R()*4} ${x+6} ${8+R()*8}`}d+=` S${62} ${4+R()*6} ${70} ${12+R()*4} M${10+R()*20} ${18+R()*4} L${50+R()*14} ${14+R()*6}`;return`<svg class="sig ${cls}" viewBox="0 0 74 26" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`}
+const NAMA_LAZIM=/^(muhamad|muhammad|muhamed|mohd|mohamad|mohammad|mohamed|mohammed|md|muhd|mhd|nur|nurul|noor|nor|siti|abdul|abd|ab|wan|nik|che|tengku|tunku|raja|syed|sharifah|haji|hj|hajah|hjh|dr|ir|ts|puan|pn|encik|en|tuan)$/i;
+function sigWords(n){n=String(n||'').replace(/\(.*?\)/g,' ').split(/\s+(?:bin|binti|bt|bte|b\.|bt\.|a\/l|a\/p)\s+/i)[0];return n.split(/[\s\-–,]+/).map(x=>x.replace(/[^A-Za-zÀ-ÿ']/g,'')).filter(x=>x.length>1||/[A-Za-z]/.test(x))}
+function sig(name,cls=''){const W=sigWords(name),cap=x=>x?x[0].toUpperCase()+x.slice(1).toLowerCase():'',pick=cap(W.find(x=>!NAMA_LAZIM.test(x))||W[0]||'X');
+  let h=2166136261;for(const c of String(name||'x').toLowerCase().trim())h=Math.imul(h^c.charCodeAt(0),16777619);h>>>=0;const R=()=>{h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296};
+  let v=Math.floor(R()*4);if(v===0&&pick.length>9)v=1;const sk=-(7+R()*13),y=27+R()*3,sw=(1.3+R()*.8).toFixed(2),f=n=>n.toFixed(1);let txt,fs,d,tw;
+  if(v===0){txt=pick;fs=23+R()*5;tw=txt.length*fs*.43;d=`M${f(4+R()*6)} ${f(y+5)} C${f(tw*.3)} ${f(y+10+R()*5)} ${f(tw*.7)} ${f(y-1+R()*4)} ${f(tw+10+R()*10)} ${f(y+2+R()*5)}`+(R()<.5?` M${f(tw+6)} ${f(y-14)} l1 1`:'')}
+  else if(v===1){txt=pick[0];fs=34+R()*6;let x=16+R()*4,yy=y-2;d=`M${f(x)} ${f(yy)}`;const n=3+Math.floor(R()*3);for(let k=0;k<n;k++){const w=6+R()*6,a=5+R()*9;d+=` q${f(w/2)} ${f(-a)} ${f(w)} 0 q${f(w/3)} ${f(a*.5)} ${f(w*.6)} ${f(1+R()*2)}`;x+=w*1.6}d+=` c${f(5+R()*4)} ${f(5+R()*4)} ${f(14+R()*8)} ${f(1+R()*3)} ${f(18+R()*10)} ${f(-8-R()*8)}`;tw=x}
+  else if(v===2){const ini=(W.filter(x=>!NAMA_LAZIM.test(x)).slice(0,2).map(x=>x[0]).join('')||pick[0]).toUpperCase();txt=ini.length<2?(pick[0]+pick.slice(-1)).toUpperCase():ini;fs=29+R()*5;tw=txt.length*fs*.5;d=`M${f(2)} ${f(y+3)} C${f(tw*.6)} ${f(y+14+R()*4)} ${f(tw+26)} ${f(y-22-R()*6)} ${f(tw+8+R()*8)} ${f(y-6)} S${f(tw*.4)} ${f(y+10)} ${f(tw*.25)} ${f(y+2)}`}
+  else{const n=Math.min(pick.length,3+Math.floor(R()*3));txt=pick.slice(0,n);fs=24+R()*5;tw=txt.length*fs*.43;d=`M${f(tw+5)} ${f(y-3)} c${f(6+R()*6)} ${f(-3-R()*3)} ${f(12+R()*6)} ${f(5+R()*4)} ${f(22+R()*8)} ${f(1)} s${f(10+R()*6)} ${f(-10-R()*6)} ${f(20+R()*8)} ${f(-6-R()*4)} M${f(3)} ${f(y+6)} l${f(tw+14+R()*16)} ${f(-1-R()*4)}`}
+  return`<svg class="sig ${cls}" viewBox="0 0 120 40" overflow="visible" aria-hidden="true"><g transform="translate(${f(9+R()*4)} 0) skewX(${f(sk)})"><text x="4" y="${f(y)}" font-family="Caveat,cursive" font-weight="700" font-size="${f(fs)}" fill="currentColor">${esc(txt)}</text><path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
+/* ===== format teks minit: kekalkan baris & senarai bernombor ===== */
+const NUMRX=/^(\(?(?:\d{1,2}|[a-z]|[ivx]{1,4})[.)])\s+/i;
+function minitLines(t){t=String(t||'').replace(/\r/g,'').replace(/[ \t]+$/gm,'');
+  if(!t.includes('\n')&&/(^|\s)1[.)]\s/.test(t)&&/\s2[.)]\s/.test(t))t=t.replace(/\s+(?=\d{1,2}[.)]\s)/g,'\n');
+  return t.split('\n').map(x=>x.trim()).filter(Boolean)}
+function minitHtml(t){return minitLines(t).map(l=>{const m=l.match(NUMRX);return m?`<div class="ml n"><b>${esc(m[1])}</b><span>${esc(l.slice(m[0].length))}</span></div>`:`<div class="ml">${esc(l)}</div>`}).join('')}
+function minitH(t,cpl){return minitLines(t).reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(NUMRX.test(l)?cpl-3:cpl))),0)}
+/* ===== penerima minit & tandatangan penerimaan setiap pegawai ===== */
+const nk=x=>String(x||'').toUpperCase().replace(/[.\s]/g,'');
+const penerima=m=>String(m&&m.kepada||'').split(/\s*(?:,|;|&|\bdan\b)\s*/i).map(x=>x.replace(/\.+$/,'').trim()).filter(Boolean);
+function recs(m){if(Array.isArray(m.penerimaan))return m.penerimaan;if(!m.diterima)return[];const who=nk(m.diterimaOleh),k=penerima(m).find(k=>who.includes(nk(k)))||(penerima(m).length===1?penerima(m)[0]:'');return[{k,nama:m.diterimaOleh||'',tarikh:m.diterima,at:m.at||0}]}
+const terimaOf=(m,k)=>recs(m).find(r=>nk(r.k)===nk(k));
+const autoMinitOf=sid=>(S.data.minit||[]).find(m=>m.suratId===sid);
+function autoMinit(s,on,mj){if(!s)return null;let m=autoMinitOf(s.id);const kp=String(s.pegawai||'').trim().replace(/\.+$/,''),ct=String(s.catatan||'').trim();
+  if(!on||!kp||!ct){if(m&&!recs(m).length)S.data.minit=S.data.minit.filter(x=>x!==m);return null}
+  const teks=(/^perkara\s*\(\d+\)/i.test(ct)?ct:`Perkara (${s.lampiran}) dirujuk.${/\n/.test(ct)||NUMRX.test(ct)?'\n':' '}${ct}`).replace(/\s*T\.?\s*k\.?$/i,''),val={failId:s.failId,lampiran:+s.lampiran||'',kepada:kp,teks,tarikh:s.tarikhDaftar||today()};
+  if(m){const keep=new Set(penerima(val).map(nk));m.penerimaan=recs(m).filter(r=>!r.k||keep.has(nk(r.k)));Object.assign(m,val);syncTerima(m)}
+  else{m={id:uid(),...val,jawatan:mj||myJawatan()||'',by:me().nama,at:Date.now(),suratId:s.id,penerimaan:[]};(S.data.minit=S.data.minit||[]).push(m)}
+  return m}
 
 /* ================= rak fail ================= */
 UI.rQ='';UI.rT='';UI.rOpen=new Set();
@@ -1854,7 +1920,7 @@ function coverSmall(f,i){const k=kodInfo(f.no),c=lampCount(f),st=failStatus(f),m
 function afterRak(){$('#rQ').addEventListener('input',e=>{UI.rQ=e.target.value;drawRak()});$('#rT').addEventListener('change',e=>{UI.rT=e.target.value;drawRak()});drawRak()}
 Object.assign(ACT,{rakGo:b=>{const el=$('#rak-'+b.dataset.k);el&&el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},rakAll:b=>{const k=b.dataset.k;UI.rOpen.has(k)?UI.rOpen.delete(k):UI.rOpen.add(k);drawRak();$('#rak-'+k)?.scrollIntoView({block:'start'})},
   openBook:b=>openBook(b.dataset.id,b),bukaRak:b=>{const id=b.dataset.id;drawerApi&&drawerApi.close(true);openBook(id,null)},
-  tulisMinit:b=>minitModal(b.dataset.id),editMinit:b=>minitModal(BK?.id,b.dataset.id),terimaMinit:b=>terimaMinit(b.dataset.id)});
+  tulisMinit:b=>minitModal(b.dataset.id),editMinit:b=>{const m=(S.data.minit||[]).find(x=>x.id===b.dataset.id);if(m)minitModal(m.failId,m.id)},terimaMinit:b=>terimaMinit(b.dataset.id,b.dataset.k)});
 
 /* ================= kulit fail besar (Am 435) ================= */
 function coverBig(f){const k=kodInfo(f.no),gs=S.data.gerak.filter(g=>g.failId===f.id&&g.serah).sort((a,b)=>a.serah.localeCompare(b.serah)),rows=8,cells=[];for(let i=0;i<rows*3;i++)cells.push(gs[i]);
@@ -1875,7 +1941,9 @@ function bkMetrics(){const vw=innerWidth,vh=innerHeight,single=vw<760;let pw=sin
 function minitPages(f,M){const ss=suratOf(f.id).sort((a,b)=>(+a.lampiran||0)-(+b.lampiran||0)),mm=minitOf(f.id),blocks=[];
   if(+f.awal>0)blocks.push({h:2,html:`<div class="ke gray"><span class="kn"></span><span class="kt">Lampiran 1–${f.awal} direkodkan dalam Kertas Minit fizikal.</span></div>`});
   const used=new Set();
-  const mBlock=m=>{used.add(m.id);const tx=`${m.teks.replace(/\s*T\.?\s*k\.?$/i,'')} T.k.`;return{h:2+Math.ceil(tx.length/M.cplM),html:`<div class="km-m"><div class="mm-to"><b>${esc(m.kepada)}.</b>${m.diterima?`<span class="mm-person">${esc(m.diterimaOleh||'Pegawai penerima')}</span>${sig(m.diterimaOleh||m.kepada,'s2')}<span class="dt">${dmy(m.diterima)}</span>`:`<button class="mm-terima" data-act="terimaMinit" data-id="${m.id}">Terima minit</button>`}<button class="mm-edit" data-act="editMinit" data-id="${m.id}" title="Sunting minit">Sunting</button></div><div class="mm-tx">${esc(tx)}</div><div class="mm-sg">${sig(m.by||m.jawatan)}<span class="dt">${dmyS(m.tarikh)}</span><small>${esc(m.jawatan||'')}</small></div></div>`}};
+  const mBlock=m=>{used.add(m.id);const tx=`${m.teks.replace(/\s*T\.?\s*k\.?\s*$/i,'')} T.k.`,P=penerima(m),R=recs(m),extra=R.filter(r=>!r.k||!P.some(k=>nk(k)===nk(r.k)));
+    const items=[...P.map(k=>{const r=terimaOf(m,k);return r?`<span class="rc ok" title="${esc(k)} · diterima oleh ${esc(r.nama||k)} pada ${dmy(r.tarikh)}"><em>${esc(k)}</em>${sig(r.nama||k,'s2')}<i>${dmyS(r.tarikh)}</i><u>${esc(r.nama||'')}</u></span>`:`<button class="rc pend" data-act="terimaMinit" data-id="${m.id}" data-k="${esc(k)}" title="Tandatangan terima oleh ${esc(k)}"><em>${esc(k)}</em><span>Terima</span></button>`}),...extra.map(r=>`<span class="rc ok"><em>${esc(r.k||'Diterima')}</em>${sig(r.nama,'s2')}<i>${dmyS(r.tarikh)}</i><u>${esc(r.nama||'')}</u></span>`)];
+    return{h:3+minitH(tx,M.cplM)+Math.ceil(items.length/2),html:`<div class="km-m"><div class="mm-to"><b>${esc(m.kepada)}.</b><button class="mm-edit" data-act="editMinit" data-id="${m.id}" title="Sunting minit">Sunting</button></div><div class="mm-tx">${minitHtml(tx)}</div><div class="mm-sg">${sig(m.by||m.jawatan)}<span class="dt">${dmyS(m.tarikh)}</span><small>${esc(m.jawatan||'')}</small></div><div class="mm-rc"><span class="rc-h">Diterima</span>${items.join('')}</div></div>`}};
   ss.forEach(s=>{const t=minitText(s);blocks.push({h:Math.ceil(t.length/M.cpl),html:`<div class="ke ${inkMerah(s)?'red':'blue'}" data-act="openSurat" data-id="${s.id}"><span class="kn"><i>${esc(s.lampiran)}</i></span><span class="kt">${esc(t)}</span></div>`});mm.filter(m=>+m.lampiran===+s.lampiran&&!used.has(m.id)).forEach(m=>blocks.push(mBlock(m)))});
   mm.filter(m=>!used.has(m.id)).forEach(m=>blocks.push(mBlock(m)));
   const pages=[];let cur=[],h=0;blocks.forEach(b=>{if(h+b.h>M.lines&&cur.length){pages.push(cur);cur=[];h=0}cur.push(b.html);h+=b.h});if(cur.length||!pages.length)pages.push(cur);
@@ -1918,23 +1986,39 @@ addEventListener('resize',()=>{if(!BK)return;const M=bkMetrics();if(M.single!==B
 /* ================= minit tindakan ================= */
 function myJawatan(){if(isSB())return SB.me&&SB.me.jawatan||'';const u=me();return u&&u.jawatan||(()=>{try{return localStorage.getItem('spr.jawatan')||''}catch(e){return''}})()}
 async function setJawatan(j){if(!j||j===myJawatan())return;if(isSB()){try{await SB.rpc('spr_jawatan',{p_jawatan:j});SB.me.jawatan=j}catch(e){}return}const u=me();if(u){u.jawatan=j;S.save()}try{localStorage.setItem('spr.jawatan',j)}catch(e){}}
-function minitModal(fid,editId=null){const f=failById(fid);if(!f)return;const edit=editId?(S.data.minit||[]).find(x=>x.id===editId):null;if(editId&&!edit)return;const ss=suratOf(f.id).sort((a,b)=>(+b.lampiran||0)-(+a.lampiran||0)),last=ss[0];
-  const v=Object.assign({kepada:'',lampiran:last?.lampiran||'',teks:last?`Perkara (${last.lampiran}) dirujuk. `:'',jawatan:myJawatan(),tarikh:today()},edit||{});
-  modal({title:edit?'Sunting minit tindakan':'Tulis minit tindakan',sub:`Kertas Minit No. ${esc(f.no)}. ${edit?'Kemaskini butiran minit yang tersilap. Rekod penerimaan dikekalkan kecuali penerima ditukar.':'Catat singkatan jawatan penerima, nombor lampiran yang dirujuk dan minit ringkas; “T.k.” ditambah secara automatik.'}`,body:`<form id="fmM" class="dform" novalidate autocomplete="off">
-    <div class="r2"><label class="f"><span class="lab">Kepada (singkatan jawatan) <b>*</b></span><input class="inp" name="kepada" value="${esc(v.kepada)}" placeholder="cth. PPA, KS (KL), P (BPP)"></label>
+function minitModal(fid,editId=null){const f=failById(fid);if(!f)return;const ss=suratOf(f.id).sort((a,b)=>(+b.lampiran||0)-(+a.lampiran||0)),last=ss[0];
+  const edit=editId?(S.data.minit||[]).find(x=>x.id===editId):null;if(editId&&!edit)return;const sOf=l=>ss.find(s=>String(s.lampiran)===String(l));
+  const v=Object.assign({kepada:last&&last.pegawai||'',lampiran:last?last.lampiran:'',teks:last?`Perkara (${last.lampiran}) dirujuk. `:'',jawatan:myJawatan(),tarikh:today()},edit||{});
+  const mv=activeMove(f.id)||f.status==='Ditutup';
+  modal({title:edit?'Sunting minit tindakan':'Tulis minit tindakan',sub:`Kertas Minit No. ${esc(f.no)}. ${edit?'Betulkan butiran minit. Tandatangan penerimaan dikekalkan bagi penerima yang masih tersenarai.':'Kepada diisi daripada Pegawai tindakan surat yang dirujuk. Asingkan penerima dengan koma; setiap seorang menandatangani penerimaan sendiri. “T.k.” ditambah secara automatik.'}`,body:`<form id="fmM" class="dform" novalidate autocomplete="off">
+    <div class="r2"><label class="f"><span class="lab">Kepada (singkatan jawatan) <b>*</b></span><input class="inp" name="kepada" value="${esc(v.kepada)}" placeholder="cth. TPRN, PPT, KPT"></label>
     <label class="f"><span class="lab">Lampiran dirujuk</span><select class="inp" name="lampiran">${ss.length?ss.map(s=>`<option value="${esc(s.lampiran)}" ${String(s.lampiran)===String(v.lampiran)?'selected':''}>(${esc(s.lampiran)}) ${esc(s.tajuk.slice(0,46))}</option>`).join(''):'<option value="">Tiada lampiran</option>'}</select></label></div>
     <label class="f"><span class="lab">Minit <b>*</b></span><textarea class="inp hwi" name="teks" rows="4">${esc(v.teks)}</textarea></label>
     <div class="r2"><label class="f"><span class="lab">Singkatan jawatan penulis <b>*</b></span><input class="inp" name="jawatan" value="${esc(v.jawatan||myJawatan())}" placeholder="cth. KPP (KL)"></label><label class="f"><span class="lab">Tarikh minit</span><input class="inp" type="date" name="tarikh" value="${esc(v.tarikh||today())}"></label></div>
-    ${edit?'':'<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)"><input type="checkbox" class="cb" name="gerak" '+(activeMove(f.id)||f.status==='Ditutup'?'':'checked')+' '+(activeMove(f.id)||f.status==='Ditutup'?'disabled':'')+' style="margin-top:2px">Catat di kulit fail: “Dihantar kepada” penerima minit dan “Tarikh dihantar” (pergerakan fail)'+(activeMove(f.id)?' · fail sedang di luar registri':'')+'</label>'}</form>`,
+    ${edit?'':`<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2)"><input type="checkbox" class="cb" name="gerak" ${mv?'':'checked'} ${mv?'disabled':''} style="margin-top:2px">Catat di kulit fail: “Dihantar kepada” penerima minit dan “Tarikh dihantar” (pergerakan fail)${activeMove(f.id)?' · fail sedang di luar registri':''}</label>`}</form>`,
     foot:`<button class="btn ghost" data-x2>Batal</button><button class="btn pri" data-ok>${edit?'Simpan kemaskini':'Simpan minit'}</button>`,
-    onOpen:(m,api)=>{const fm=m.querySelector('#fmM');m.querySelector('[data-x2]').onclick=()=>api.close();const sel=fm.elements.lampiran,tx=fm.elements.teks;sel.addEventListener('change',()=>{tx.value=tx.value.replace(/^Perkara \(\d+\) dirujuk\.\s*/,`Perkara (${sel.value}) dirujuk. `)});
-      m.querySelector('[data-ok]').onclick=async()=>{const val=readForm(fm);if(!need(fm,['kepada','teks','jawatan']))return;const kp=val.kepada.replace(/\.+$/,'');
-        if(edit){const penerimaBerubah=edit.kepada!==kp;Object.assign(edit,{lampiran:+val.lampiran||'',kepada:kp,teks:val.teks.replace(/\s*T\.?\s*k\.?$/i,''),jawatan:val.jawatan,tarikh:val.tarikh||today()});if(penerimaBerubah){edit.diterima='';edit.diterimaOleh=''}logAct(`Menyunting minit kepada ${kp} di fail ${f.no}`)}
-        else{S.data.minit=S.data.minit||[];S.data.minit.push({id:uid(),failId:f.id,lampiran:+val.lampiran||'',kepada:kp,teks:val.teks.replace(/\s*T\.?\s*k\.?$/i,''),jawatan:val.jawatan,by:me().nama,tarikh:val.tarikh||today(),at:Date.now()});
-          if(fm.elements.gerak?.checked&&!fm.elements.gerak.disabled)S.data.gerak.push({id:uid(),failId:f.id,jenis:'Pinjam',kepada:kp,serah:val.tarikh||today(),jangka:addDays(val.tarikh||today(),14),lanjut:0,catatan:'Minit tindakan'});logAct(`Minit kepada ${kp} di fail ${f.no}`);await setJawatan(val.jawatan)}
-        api.close();commit();bkRefresh();toast(edit?'Minit dikemaskini':'Minit disimpan',`Kepada ${kp} · ${failLabel(f)}`)}}})}
-function terimaMinit(id){const m=(S.data.minit||[]).find(x=>x.id===id);if(!m)return;
-  modal({title:'Terima minit',sub:`Rekod penerimaan minit kepada ${esc(m.kepada)}. Pilih nama pegawai yang benar-benar menerima dan tarikh penerimaan sebenar.`,body:`<form id="fmTerima" class="dform" novalidate><label class="f"><span class="lab">Nama pegawai penerima <b>*</b></span><input class="inp" name="nama" value="${esc(me()?.nama||'')}" placeholder="Nama pegawai yang menerima minit"></label><label class="f"><span class="lab">Tarikh diterima <b>*</b></span><input class="inp" type="date" name="tarikh" value="${today()}"></label></form>`,foot:'<button class="btn ghost" data-x2>Batal</button><button class="btn pri" data-ok>Sahkan penerimaan</button>',onOpen:(el,api)=>{const fm=el.querySelector('#fmTerima');el.querySelector('[data-x2]').onclick=()=>api.close();el.querySelector('[data-ok]').onclick=()=>{const v=readForm(fm);if(!need(fm,['nama','tarikh']))return;m.diterima=v.tarikh;m.diterimaOleh=v.nama;logAct(`Minit diterima oleh ${m.diterimaOleh}`);api.close();commit();bkRefresh();toast('Penerimaan minit direkodkan',`${m.diterimaOleh} · ${dmy(m.diterima)}`)}}})}
+    onOpen:(m,api)=>{const fm=m.querySelector('#fmM');m.querySelector('[data-x2]').onclick=()=>api.close();const sel=fm.elements.lampiran,tx=fm.elements.teks,kpI=fm.elements.kepada;let kpT=!!edit;kpI.addEventListener('input',()=>kpT=true);
+      sel.addEventListener('change',()=>{tx.value=tx.value.replace(/^Perkara \(\d+\) dirujuk\.\s*/,`Perkara (${sel.value}) dirujuk. `);const so=sOf(sel.value);if(!kpT&&so&&so.pegawai)kpI.value=so.pegawai});
+      m.querySelector('[data-ok]').onclick=async()=>{const val=readForm(fm);if(!need(fm,['kepada','teks','jawatan']))return;const kp=val.kepada.trim().replace(/\.+$/,''),teks=val.teks.replace(/\s*T\.?\s*k\.?\s*$/i,'');
+        if(edit){const keep=new Set(penerima({kepada:kp}).map(nk));edit.penerimaan=recs(edit).filter(r=>!r.k||keep.has(nk(r.k)));Object.assign(edit,{lampiran:+val.lampiran||'',kepada:kp,teks,jawatan:val.jawatan,tarikh:val.tarikh||today()});syncTerima(edit);
+          const so=edit.suratId&&S.data.surat.find(x=>x.id===edit.suratId);if(so){so.pegawai=kp;so.catatan=teks.replace(/^Perkara\s*\(\d+\)\s*dirujuk\.[ \t]*\n?[ \t]*/i,'')}logAct(`Menyunting minit kepada ${kp} di fail ${f.no}`)}
+        else{S.data.minit=S.data.minit||[];S.data.minit.push({id:uid(),failId:f.id,lampiran:+val.lampiran||'',kepada:kp,teks,jawatan:val.jawatan,by:me().nama,tarikh:val.tarikh||today(),at:Date.now(),penerimaan:[]});
+          if(fm.elements.gerak?.checked&&!fm.elements.gerak.disabled)S.data.gerak.push({id:uid(),failId:f.id,jenis:'Pinjam',kepada:kp,serah:val.tarikh||today(),jangka:addDays(val.tarikh||today(),14),lanjut:0,catatan:'Minit tindakan'});logAct(`Minit kepada ${kp} di fail ${f.no}`)}
+        await setJawatan(val.jawatan);api.close();commit();bkRefresh();toast(edit?'Minit dikemas kini':'Minit disimpan',`Kepada ${kp} · ${failLabel(f)}`)}}})}
+function terimaMinit(id,k0){const m=(S.data.minit||[]).find(x=>x.id===id);if(!m)return;const f=failById(m.failId),P=penerima(m),pend=P.filter(k=>!terimaOf(m,k)),done=recs(m),mj=nk(myJawatan());
+  if(!pend.length&&!done.length)return;const pre=k0&&pend.some(k=>nk(k)===nk(k0))?k0:(pend.find(k=>nk(k)===mj)||pend[0]||'');const mine=k=>nk(k)===mj&&mj;
+  modal({title:'Tandatangan terima minit',sub:`Minit kepada ${esc(m.kepada)}${f?` · ${esc(failLabel(f))}`:''}. Setiap pegawai menandatangani penerimaan sendiri.`,body:`<form id="fmTerima" class="dform" novalidate autocomplete="off">
+    ${pend.length?`<div class="r2"><label class="f"><span class="lab">Penerima <b>*</b></span><select class="inp" name="k">${pend.map(k=>`<option value="${esc(k)}" ${k===pre?'selected':''}>${esc(k)}</option>`).join('')}</select></label><label class="f"><span class="lab">Tarikh diterima <b>*</b></span><input class="inp" type="date" name="tarikh" value="${today()}"></label></div>
+    <label class="f"><span class="lab">Nama pegawai penerima <b>*</b></span><input class="inp" name="nama" value="${esc(mine(pre)?me().nama:'')}" placeholder="Nama pegawai yang menerima minit"></label>
+    <div class="sigprev"><span>Tandatangan</span><div id="sgPv">${sig(mine(pre)?me().nama:'','s2')}</div></div>`:'<p class="muted" style="margin:0">Semua penerima telah menandatangani.</p>'}
+    ${done.length?`<div class="rclist"><span class="lab">Sudah diterima</span>${done.map((r,i)=>`<div class="rcrow"><b>${esc(r.k||'—')}</b><span>${esc(r.nama||'')}</span><i>${dmy(r.tarikh)}</i><button type="button" class="btn sm ghost" data-rm="${i}" title="Batalkan rekod penerimaan ini">${ic('x',14)}</button></div>`).join('')}</div>`:''}</form>`,
+    foot:`<button class="btn ghost" data-x2>${pend.length?'Batal':'Tutup'}</button>${pend.length?'<button class="btn pri" data-ok>Sahkan penerimaan</button>':''}`,
+    onOpen:(el,api)=>{const fm=el.querySelector('#fmTerima');el.querySelector('[data-x2]').onclick=()=>api.close();const nm=fm.elements.nama,pv=el.querySelector('#sgPv');
+      if(nm){const upd=()=>pv.innerHTML=sig(nm.value||'','s2');nm.addEventListener('input',upd);fm.elements.k.addEventListener('change',()=>{if(mine(fm.elements.k.value)&&!nm.value)nm.value=me().nama;upd()})}
+      el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const r=done[+b.dataset.rm];if(!await ask('Batalkan rekod penerimaan?',`${esc(r.k||'')} · ${esc(r.nama||'')} · ${dmy(r.tarikh)}`,{ok:'Batalkan',danger:true}))return;m.penerimaan=recs(m).filter(x=>x!==r);syncTerima(m);logAct(`Membatalkan penerimaan minit ${r.k||''} di fail ${f?f.no:''}`);api.close();commit();bkRefresh();toast('Rekod penerimaan dibatalkan',r.k||'')});
+      const ok=el.querySelector('[data-ok]');if(ok)ok.onclick=()=>{const v=readForm(fm);if(!need(fm,['k','nama','tarikh']))return;m.penerimaan=[...recs(m).filter(r=>nk(r.k)!==nk(v.k)),{k:v.k,nama:v.nama.trim(),tarikh:v.tarikh,at:Date.now(),oleh:me().nama}];syncTerima(m);
+        logAct(`Minit diterima oleh ${v.k} (${v.nama}) di fail ${f?f.no:''}`);api.close();commit();bkRefresh();const left=penerima(m).filter(k=>!terimaOf(m,k)).length;toast('Penerimaan minit direkodkan',`${v.k} · ${v.nama} · ${dmy(v.tarikh)}${left?` · ${left} lagi belum`:' · semua telah terima'}`)}}})}
+function syncTerima(m){const R=recs(m).slice().sort((a,b)=>(a.tarikh||'').localeCompare(b.tarikh||'')),all=penerima(m).every(k=>terimaOf(m,k));const L=R[R.length-1];m.diterima=all&&L?L.tarikh:'';m.diterimaOleh=R.map(r=>`${r.k}: ${r.nama}`).join('; ')}
 
 /* ================= jam & kesan latar ================= */
 function tickJam(){const d=new Date(),el=$('#clkHM');if(!el||$('#auth').hidden)return;el.textContent=`${d.getHours()%12||12}:${pad(d.getMinutes())}`;$('#clkS').textContent=pad(d.getSeconds());$('#clkAP').textContent=d.getHours()<12?'AM':'PM';$('#clkD').textContent=fdl(ymd(d))}
